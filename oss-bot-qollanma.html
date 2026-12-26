@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>OSS bot qoʻllanmasi</title>
+<meta name="claude:search" content="Vazifalarni roʻyxat boʻyicha yopadigan Telegram bot uchun qisqa qoʻllanma. Bir daqiqalik video, bosilsa videoning kerakli joyiga oʻtadigan olti qadam, hisobotdagi natijalar izohi va botni yoqish uchun nusxalanadigan buyruqlar bor. Tepasi toʻq koʻkimtir-yashil, qolgani oq. Video qoʻllanma, yoʻriqnoma, инструкция, user guide, how-to.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Libre+Caslon+Text&display=swap">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#14161a;--soft:#4d565a;--rule:#d3d9da;--teal:#0b5d63;--band:#0b5d63;--tint:#e8f0f0}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0d1416;--ink:#e8eded;--soft:#a5b3b5;--rule:#2b393b;--teal:#83cdd1;--band:#0a4247;--tint:#152325}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0d1416;--ink:#e8eded;--soft:#a5b3b5;--rule:#2b393b;--teal:#83cdd1;--band:#0a4247;--tint:#152325}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:12px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden;overflow-x:clip}
+h1,h2,h3,p,ul,ol,pre,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+h1,h2,.big{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.08;max-width:21ch}
+h2{font-size:clamp(25px,3.2vw,34px);line-height:1.16;margin-bottom:28px;max-width:24ch}
+h3{font-size:16px;font-weight:600;line-height:1.35}
+code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em}
+code{overflow-wrap:anywhere}
+.in{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+
+header{background:var(--band);color:#fff;padding:clamp(26px,4.4vw,52px) 0 clamp(28px,4vw,48px)}
+.lead{font-size:17px;max-width:62ch;margin:14px 0 clamp(20px,3vw,32px);color:#dcebec}
+.watch{display:grid;gap:18px 32px}
+.screen{align-self:start}
+.frame{position:relative}
+video{display:block;width:100%;aspect-ratio:16/9;background:#14202b;border-radius:6px}
+#play{position:absolute;left:4.4%;bottom:8%;display:flex;align-items:center;gap:10px;min-height:48px;padding:0 20px 0 17px;border:0;border-radius:24px;background:#fff;color:#0b5d63;font:600 16px/1 Inter,system-ui,sans-serif;white-space:nowrap;cursor:pointer;box-shadow:0 4px 20px rgba(0,0,0,.35)}
+#play[hidden]{display:none}
+#play svg{width:16px;height:18px;fill:currentColor}
+#play:hover{background:#e8f0f0}
+.note{font-size:14px;color:#c4dcde;margin-top:10px;max-width:70ch}
+nav h3{font-size:14px;color:#c4dcde;padding:0 10px 6px}
+nav h3:not(:first-child){padding-top:16px}
+nav button{display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:0 10px;align-items:baseline;width:100%;min-height:44px;padding:8px 10px;border:0;border-top:1px solid rgba(255,255,255,.26);background:none;color:#fff;font:500 16px/1.35 Inter,system-ui,sans-serif;text-align:start;cursor:pointer}
+nav small{display:block;font-size:14px;font-weight:400;color:#c4dcde}
+nav b,nav time{font-weight:500;color:#c4dcde;font-variant-numeric:tabular-nums}
+nav button:hover{background:rgba(255,255,255,.1)}
+nav button[aria-current]{background:#fff;color:#0b3f44}
+nav button[aria-current] :is(b,time,small){color:#0b5d63}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+header :focus-visible{outline-color:#fff}
+
+section{padding:clamp(40px,6vw,72px) 0}
+section+section>.in{position:relative}
+section+section:not(.host)>.in::before{content:"";position:absolute;inset:calc(clamp(40px,6vw,72px)*-1) clamp(16px,4vw,40px) auto;border-top:1px solid var(--rule)}
+.pair{display:grid;gap:28px 64px;align-items:start}
+.rules li{padding:13px 0;border-top:1px solid var(--rule);max-width:64ch}
+.rules li:first-child{border-top:0;padding-top:0}
+.rules b,.acts b{font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+td,th{border:1px solid var(--rule);padding:9px 12px;text-align:start;font-weight:400;color:var(--soft)}
+th{background:var(--tint)}
+.pick{background:var(--band);color:#fff;font-weight:600}
+th.pick{border-color:var(--band)}
+.msg{color:var(--ink);font-weight:500;overflow-wrap:anywhere}
+td.pick{background:none;color:var(--ink);font-weight:500;border-inline:2px solid var(--teal)}
+tr:last-child td.pick{border-bottom:2px solid var(--teal)}
+figcaption{font-size:14px;color:var(--soft);margin-top:10px}
+.acts,.facts{display:grid;gap:36px 40px}
+.acts h3{font-size:18px;color:var(--teal);padding-bottom:12px;border-bottom:2px solid var(--teal)}
+.acts li{padding:13px 0;border-bottom:1px solid var(--rule)}
+.acts b{display:block}
+.acts span,.facts p+p{color:var(--soft)}
+.big{font-size:27px;line-height:1.2;color:var(--teal);margin-bottom:8px}
+
+.host{background:var(--tint)}
+.host h2{margin-bottom:16px}
+.host>.in>p{max-width:72ch}
+.host>.in>p+p{margin-top:10px}
+.host ol{display:grid;gap:36px 56px;margin-top:36px;counter-reset:n}
+.host li{counter-increment:n;border-top:2px solid var(--teal);padding-top:14px}
+.host h3{font-size:18px}
+.host h3::before{content:counter(n) ". "}
+.host li p{margin:6px 0 0;max-width:64ch}
+dl{margin:8px 0 0}
+dt{font:600 14px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;margin-top:8px}
+dd{margin:0;max-width:64ch}
+.code{margin-top:14px;background:var(--bg);border:1px solid var(--rule);border-radius:6px}
+.code button{display:block;min-height:44px;margin-inline-start:auto;padding:0 16px;border:0;background:none;color:var(--teal);font:600 14px/1 Inter,system-ui,sans-serif;cursor:pointer}
+.code button:hover{text-decoration:underline}
+pre{overflow-x:auto;padding:2px 16px 16px;line-height:1.7}
+@media(min-width:640px){.facts{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:900px){
+.watch{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+.pair{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+.acts{grid-template-columns:repeat(3,minmax(0,1fr))}
+.host ol{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+</style>
+</head>
+<body>
+<header><div class="in">
+<h1>Ro‘yxatni yuborasiz, vazifalarni bot yopadi</h1>
+<p class="lead">Bot har bir raqamni СТПʼda oʻzi topadi, ijrochi tanlab yopadi va oxirida Excel hisobot yuboradi.</p>
+<div class="watch">
+<div class="screen">
+<div class="frame">
+<video id="video" src="oss-bot-qollanma.mp4" poster="oss-bot-qollanma.jpg" controls playsinline preload="metadata" aria-label="Botni ishlatish videosi, 1 daqiqa"></video>
+<button id="play" type="button"><svg viewBox="0 0 18 20" aria-hidden="true"><path d="M1 1.500v17L17 10z"/></svg>Koʻrish, 1 daqiqa</button>
+</div>
+<p class="note">Videodagi sayt СТПʼning nusxasi, ismlar, login va raqamlar oʻylab topilgan. Unda hudud ham yuborilgan, endi u kerak emas.</p>
+</div>
+<nav aria-label="Videodagi qadamlar">
+<h3>Bir marta, kompyuterda</h3>
+<button type="button" data-from="3" data-t="3.4"><b>1</b><span>Saytni tekshiring<small>«avvaldan yopilgan» chiqishi kerak</small></span><time>0:03</time></button>
+<button type="button" data-from="11.9" data-t="12.3"><b>2</b><span>Botni yoqing<small>Token va ID yozib, ishga tushirasiz</small></span><time>0:12</time></button>
+<h3>Har safar, Telegramʼda</h3>
+<button type="button" data-from="17.7" data-t="18.1"><b>3</b><span>Login va roʻyxatni yuboring<small>Login, parol, keyin fayl</small></span><time>0:18</time></button>
+<button type="button" data-from="23.9" data-t="24.3"><b>4</b><span>Avval «Sinov»<small>3 ta ochiq vazifani koʻradi, hech narsa saqlamaydi</small></span><time>0:24</time></button>
+<button type="button" data-from="31.4" data-t="31.8"><b>5</b><span>Keyin «Yopish»<small>Ijrochini tasodifiy tanlaydi, izoh yozmaydi</small></span><time>0:31</time></button>
+<button type="button" data-from="49.2" data-t="49.6"><b>6</b><span>Hisobotni oling<small>Har bir raqamning natijasi va ijrochisi</small></span><time>0:49</time></button>
+</nav>
+</div>
+</div></header>
+
+<main>
+<section><div class="in">
+<h2>Har ish uchun uchta xabar yuborasiz</h2>
+<div class="pair">
+<ul class="rules">
+<li><b>Login.</b> Har ishda boshqa boʻlishi mumkin. Yangi login kelsa, bot yangi ish boshlaydi.</li>
+<li><b>Parol.</b> Bot oʻqib boʻlgach xabaringizni chatdan oʻchiradi, hech qayerga yozib qoʻymaydi.</li>
+<li><b>Roʻyxat.</b> Tashqi raqamlar yozilgan fayl yoki matn.</li>
+<li><b>Sayt manzili oʻzgargan boʻlsa,</b> uni eng avval yuboring: https:// bilan boshlansin.</li>
+</ul>
+<figure>
+<table>
+<tr><th>№</th><th>Xabar</th><th>Bu nima</th></tr>
+<tr><td>1</td><td class="msg">uztelecom\v.aliyev</td><td>login</td></tr>
+<tr><td>2</td><td class="msg">Parol2026</td><td>parol</td></tr>
+<tr><td>3</td><td class="msg">royxat.xlsx</td><td>roʻyxat</td></tr>
+</table>
+<figcaption>Boshqa chatdan uchtasini birdaniga «forward» qilsangiz ham boʻladi, tartibi shu boʻlsa yetadi.</figcaption>
+</figure>
+</div>
+</div></section>
+<section><div class="in">
+<h2>Ro‘yxat Excel, CSV yoki oddiy matn bo‘ladi</h2>
+<div class="pair">
+<ul class="rules">
+<li><b>Raqam 9 xonali.</b> Bu СТПʼdagi «№&nbsp;внешний».</li>
+<li><b>Excel va CSV.</b> Ustun sarlavhasini «Внешний номер» deb yozing. Qolgan ustunlar xalaqit bermaydi.</li>
+<li><b>Matn va TXT.</b> Har qatorga bitta raqam. 400 tadan koʻp boʻlsa fayl yuboring, Telegram uzun matnni boʻlib tashlaydi.</li>
+<li><b>Xato qatorlar.</b> Takror raqamlarni bot oʻzi olib tashlaydi, oʻqiy olmagan qatorlarini aytadi.</li>
+</ul>
+<figure>
+<table>
+<tr><th>№</th><th class="pick">Внешний номер</th><th>Адрес</th></tr>
+<tr><td>1</td><td class="pick">484400001</td><td>…</td></tr>
+<tr><td>2</td><td class="pick">484400002</td><td>…</td></tr>
+<tr><td>3</td><td class="pick">484400003</td><td>…</td></tr>
+</table>
+<figcaption>Bot faqat belgilangan ustunni oladi.</figcaption>
+</figure>
+</div>
+</div></section>
+
+<section><div class="in">
+<h2>Hisobotdagi natijaga qarab nima qilasiz</h2>
+<div class="acts">
+<div><h3>Hech narsa qilmaysiz</h3><ul>
+<li><b>yopildi</b><span>Saytda «выполнено» chiqqanini bot koʻrdi.</span></li>
+<li><b>avvaldan yopilgan</b><span>Botdan oldin yopilgan ekan, bot tegmadi.</span></li>
+<li><b>saytda bekor qilingan</b><span>Saytda «отменено» turibdi, yopib boʻlmaydi.</span></li>
+</ul></div>
+<div><h3>Saytda oʻzingiz koʻrasiz</h3><ul>
+<li><b>topilmadi</b><span>Ikki marta qidirildi, shu loginda bu raqam yoʻq. Raqamni va loginni tekshiring.</span></li>
+<li><b>qoʻlda koʻrish kerak</b><span>Bir raqamda bir nechta vazifa bor, turi «Снятие» emas, «Инфосистемы»dan boshqa ijrochi yoʻq yoki sayt «Результат» soʻragan.</span></li>
+<li><b>tasdiqlanmadi</b><span>«Сохранить» bosildi, lekin natijasi koʻrinmadi. Yopilgan boʻlishi ham mumkin.</span></li>
+</ul></div>
+<div><h3>Roʻyxatni qayta yuborasiz</h3><ul>
+<li><b>xato</b><span>Vazifa yopilmadi. Sababi hisobotning «Izoh» ustunida.</span></li>
+</ul></div>
+</div>
+</div></section>
+
+<section><div class="in">
+<h2>Ishni istalgan payt to‘xtatsa bo‘ladi</h2>
+<div class="facts">
+<div><p class="big">/stop</p><p>Yoki «Toʻxtatish» tugmasi. Boshlangan raqamni tugatib toʻxtaydi.</p></div>
+<div><p class="big">Davom ettirish</p><p>Toʻxtagan ishning qolganini bot oʻzi taklif qiladi, yana «Yopish»ni bosasiz.</p></div>
+<div><p class="big">5 ta xato</p><p>Ketma-ket shuncha xato chiqsa, bot oʻzi toʻxtaydi.</p></div>
+</div>
+</div></section>
+
+<section class="host"><div class="in">
+<h2>Botni kompyuterda yoqish</h2>
+<p>Bu qism botni yoqadigan odam uchun. Bot СТП ochiladigan, yoniq turgan kompyuterda ishlaydi, unda Google Chrome boʻlishi kerak. Buyruqlar Mac uchun yozilgan.</p>
+<p><strong>Birinchi kuni toʻrt qadamni tartib bilan qiling.</strong></p>
+<ol>
+<li><h3>.env faylini toʻldiring</h3>
+<dl>
+<dt>BOT_TOKEN</dt><dd>@BotFather beradi.</dd>
+<dt>ALLOWED_IDS</dt><dd>Botdan foydalanadiganlarning IDʼsi. Bilmasangiz, botni yoqib oʻziga yozing, aytadi. Keyin faylga qoʻshib, <code>./bot.sh restart</code> qiling.</dd>
+<dt>OSS_LOGIN, OSS_PASSWORD</dt><dd>Boʻsh qoldiring. Login va parol har ish oldidan botga yuboriladi.</dd>
+</dl>
+<p>Bu faylni hech kimga yubormang.</p>
+<div class="code"><button type="button">Nusxalash</button><pre><code>cd ~/personal_project/oss-bot
+cp -n .env.example .env</code></pre></div></li>
+<li><h3>Saytni tekshiring</h3>
+<p>Chrome ochiladi, saytga oʻzingiz kirasiz, hech narsa saqlanmaydi. RAQAM oʻrniga avval yopilgan raqamni yozing: «avvaldan yopilgan» chiqishi kerak. Keyin ochiq raqamni: «yopsa boʻladi» chiqishi kerak. Boshqa javob chiqsa, davom etmang.</p>
+<div class="code"><button type="button">Nusxalash</button><pre><code>.venv/bin/python cli.py inspect RAQAM</code></pre></div></li>
+<li><h3>Botni yoqing</h3>
+<p>Ishlayotganini <code>./bot.sh status</code> koʻrsatadi, <code>./bot.sh stop</code> oʻchiradi.</p>
+<div class="code"><button type="button">Nusxalash</button><pre><code>./bot.sh start</code></pre></div></li>
+<li><h3>Bitta raqamdan boshlang</h3>
+<p>Botga login, parol va bitta ochiq raqamni yuboring, «Yopish»ni bosing va saytdan tekshiring. Toʻgʻri yopilgan boʻlsa, toʻliq roʻyxatni yuboring.</p></li>
+</ol>
+</div></section>
+</main>
+
+<script>
+{
+const video = document.getElementById('video'), play = document.getElementById('play');
+const steps = [...document.querySelectorAll('nav button')];
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+
+let goal = 0; // oxirgi bosilgan qadam
+function start(at) {
+  if (at !== undefined) {
+    goal = at;
+    if (video.readyState) video.currentTime = at;
+    else video.addEventListener('loadedmetadata', () => { video.currentTime = at; }, {once: true});
+  }
+  video.play().catch(() => {});
+}
+play.addEventListener('click', () => start());
+// Muqovada faqat bitta katta tugma tursin, boshqaruv paneli birinchi bosilganda chiqadi
+video.controls = false;
+video.addEventListener('play', () => { play.hidden = true; video.controls = true; });
+
+steps.forEach(b => b.addEventListener('click', () => {
+  start(+b.dataset.t);
+  video.scrollIntoView({block: 'nearest', behavior: calm.matches ? 'auto' : 'smooth'});
+}));
+function mark() {
+  const now = steps.filter(b => +b.dataset.from <= video.currentTime).pop();
+  steps.forEach(b => b === now ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current'));
+}
+video.addEventListener('timeupdate', mark);
+video.addEventListener('seeking', mark);
+
+// Server videoni boʻlak-boʻlak bermasa, qadamga oʻtib boʻlmaydi, Safari esa umuman ochmaydi. Unda toʻliq yuklab olamiz.
+const file = video.getAttribute('src');
+let whole = false;
+async function loadWhole(answer) {
+  if (whole || !answer.ok) return;
+  whole = true;
+  const data = await answer.arrayBuffer(), at = Math.max(goal, video.currentTime), playing = !video.paused;
+  video.addEventListener('loadedmetadata', () => { video.currentTime = at; if (playing) start(); }, {once: true});
+  video.src = URL.createObjectURL(new Blob([data], {type: 'video/mp4'}));
+}
+fetch(file, {headers: {Range: 'bytes=0-0'}}).then(a => a.status === 200 && loadWhole(a)).catch(() => {});
+video.addEventListener('error', () => { if (!whole) fetch(file).then(loadWhole).catch(() => {}); });
+
+document.querySelectorAll('.code button').forEach(b => b.addEventListener('click', async () => {
+  const code = b.parentElement.querySelector('code');
+  try {
+    await navigator.clipboard.writeText(code.textContent);
+    b.textContent = 'Nusxalandi';
+  } catch (e) {
+    getSelection().selectAllChildren(code);
+    b.textContent = 'Belgilandi, oʻzingiz nusxalang';
+  }
+  setTimeout(() => { b.textContent = 'Nusxalash'; }, 2000);
+}));
+}
+</script>
+</body>
+</html>
